@@ -1,5 +1,5 @@
 {
-	"name": "vercel-mcp",
+	"name": "@iflow-mcp/vercel-api-mcp",
 	"version": "0.0.6",
 	"description": "An MCP server that connects to Vercel API",
 	"module": "index.ts",

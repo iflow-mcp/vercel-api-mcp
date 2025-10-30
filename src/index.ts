@@ -5,8 +5,8 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { z } from "zod"
 
-// Get API key from command line arguments
-let apiKey = ""
+// Get API key from command line arguments or environment variables
+let apiKey = process.env.VERCEL_API_KEY || ""
 
 // Check if API key is provided in the format VERCEL_API_KEY=<KEY>
 // and if model is provided in the format MODEL=<model>
@@ -21,6 +21,7 @@ for (let i = 2; i < process.argv.length; i++) {
 if (!apiKey) {
 	console.error("Error: Missing Vercel API key")
 	console.error("Usage: node script.js VERCEL_API_KEY=<YOUR_API_KEY>")
+	console.error("Or set VERCEL_API_KEY environment variable")
 	process.exit(1)
 }
 
